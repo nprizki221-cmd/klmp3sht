@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jangan Dipencet</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #1a0000, #000);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }/* efek darah samar */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255,0,0,0.05) 0px,
+    rgba(255,0,0,0.05) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+  pointer-events: none;
+  animation: flicker 3s infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+.container {
+  text-align: center;
+  z-index: 1;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.photo {
+  width: 150px;
+  height: 150px; /* 1:1 */
+  object-fit: cover;
+  border: 2px solid darkred;
+  box-shadow: 0 0 20px red;
+  filter: grayscale(30%) contrast(120%);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.photo:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 35px crimson;
+}
+
+.text {
+  margin-top: 12px;
+  font-size: 20px;
+  color: red;
+  letter-spacing: 2px;
+  text-shadow: 0 0 5px red, 0 0 15px darkred;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="https://wa.me/6285601849774?text=he+su" target="_blank">
+      <!-- GANTI src FOTO DI BAWAH INI -->
+      <img src="https://i.ibb.co.com/k6DrtdNz/IMG-20251218-130619.jpg" alt="IMG-20251218-130619" border="0"></a> alt="foto horor" class="photo" />
+      <div class="text">jo dipencet</div>
+    </a>
+  </div>
+</body>
+</html>
